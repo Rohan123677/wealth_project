@@ -1,33 +1,46 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { CreateAccountDrawer } from '@/components/ui/create-account-drawer';
+import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
+import Link from 'next/link';
 import React from 'react';
 import AccountCard from './_components/account-card';
 import { getUserAccounts } from '@/actions/dashboard';
-import RoboAdvisorForm from '@/components/Questionnaire/robo-advisor-form';
 
 async function DashboardPage() {
   let accounts = [];
+  
   try {
     accounts = await getUserAccounts();
     if (!Array.isArray(accounts)) {
       console.error("getUserAccounts did not return an array:", accounts);
       accounts = [];
     }
+   
   } catch (error) {
-    console.error("Error fetching user accounts:", error);
+     console.error("Error fetching user accounts:", error);
+
   }
+
+
 
   return (
     <div className="px-5">
-      {/* {Budget Progress } */}
-
-      {/* overview  */}
-
-      {/* Robo-Advisor Questionnaire */}
+      {/* Welcome message for new users */}
       <div className="mb-8">
-        <RoboAdvisorForm />
-      </div> 
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome to Your Dashboard</h1>
+        <p className="text-gray-600">Manage your accounts and track your financial progress.</p>
+
+      </div>
+
+      {/* Stock Dashboard Button */}
+      <div className="mb-8">
+        <Link href="/dashboard/stock">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+            View Stock Dashboard
+          </Button>
+        </Link>
+      </div>
 
       {/* Accounts grid  */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

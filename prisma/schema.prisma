@@ -16,16 +16,17 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(uuid())
-  clerkUserId   String    @unique // clerk user id
-  email         String    @unique
+  id            String         @id @default(uuid())
+  clerkUserId   String         @unique // clerk user id
+  email         String         @unique
   name          String?
   imageUrl      String?
   transactions  Transaction[]
   accounts      Account[]
   budgets       Budget[]
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  questionnaire Questionnaire?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@map("users")
 }
@@ -83,6 +84,16 @@ model Budget {
 
   @@index([userId])
   @@map("budgets")
+}
+
+model Questionnaire {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+  responses   Json
+  completedAt DateTime @default(now())
+
+  @@map("questionnaires")
 }
 
 enum TransactionType {

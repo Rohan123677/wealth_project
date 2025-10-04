@@ -1,7 +1,9 @@
 "use client";
 import React, { useState } from "react";
 
-export default function RoboAdvisorForm() {
+export default function RoboAdvisorForm({ onSubmit }) {
+  console.log('RoboAdvisorForm rendered with onSubmit:', !!onSubmit);
+
   const steps = [
     "Demographics",
     "Financial Situation",
@@ -26,7 +28,13 @@ export default function RoboAdvisorForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("✅ Form submitted:", responses);
-    alert("Form submitted! Check console for JSON data.");
+
+    // Call the onSubmit callback with responses
+    if (onSubmit) {
+      onSubmit(responses);
+    } else {
+      alert("Form submitted! Check console for JSON data.");
+    }
   };
 
   return (
